@@ -1,0 +1,6 @@
+{
+  "name": "Atmet-Skill",
+  "version": "1.0.0",
+  "description": "Skill plugin for process discovery and automation architecture.",
+  "skills": "../skills/"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "atmet-skill",
+  "version": "1.0.0",
+  "description": "Reusable Codex/Claude-compatible skill for process discovery and workflow automation planning.",
+  "bin": {
+    "atmet-skill": "install.js"
+  },
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests -p 'test_*.py'",
+    "validate": "python3 skills/Atmet-Skill/scripts/validate_skill_structure.py"
+  },
+  "files": [
+    "README.md",
+    "LICENSE",
+    "install.js",
+    "uninstall.js",
+    ".codex-plugin/plugin.json",
+    "skills/",
+    "tests/"
+  ],
+  "keywords": [
+    "codex",
+    "claude",
+    "agent-skills",
+    "automation",
+    "workflow",
+    "business-process",
+    "process-discovery",
+    "ai-skill"
+  ],
+  "license": "MIT"
+}
