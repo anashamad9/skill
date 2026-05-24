@@ -148,10 +148,10 @@ async function handleInstall() {
 
   try {
     console.log('Select install target:');
-    console.log(`  1) Codex user skills: ${targets['1']}`);
-    console.log(`  2) Codex repo skills: ${targets['2']}`);
-    console.log(`  3) Claude local skills: ${targets['3']}`);
-    console.log('  4) Custom path');
+    console.log(`  1) Codex user skills (global, all repos on this machine): ${targets['1']}`);
+    console.log(`  2) Codex repo skills (current repo only): ${targets['2']}`);
+    console.log(`  3) Claude local skills (global for Claude on this machine): ${targets['3']}`);
+    console.log('  4) Custom path (you choose exact folder)');
 
     let choice = await ask(rl, 'Enter option (1-4): ');
     while (!['1', '2', '3', '4'].includes(choice)) {

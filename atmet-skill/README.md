@@ -1,34 +1,31 @@
 # Atmet-Skill
 
-`atmet-skill` is a reusable Codex/Claude-compatible skill project for turning manual business workflows into practical automation plans, implementation artifacts, and safe rollout checklists.
+`atmet-skill` is a reusable Codex/Claude-compatible skill project for turning manual workflows into practical automation plans, implementation artifacts, and safe rollout checklists.
 
 ## What This Skill Does
 
-This skill helps teams:
-- Discover and map current manual workflows.
-- Identify automation opportunities and safe manual checkpoints.
-- Recommend tools and implementation paths.
-- Generate process documentation, automation plans, and QA controls.
-- Produce reusable templates for delivery and team alignment.
+- Discovers and maps current manual workflows.
+- Identifies what should be automated vs kept manual.
+- Recommends implementation approaches and tools.
+- Produces documentation, QA checklists, and risk controls.
+- Provides reusable templates for delivery and team alignment.
 
 ## Who It Is For
 
 - Developers building internal automations.
-- Consultants designing process improvements for clients.
-- Operations, finance, marketing, and reporting teams.
-- Product and delivery teams standardizing recurring workflows.
+- Consultants improving client operations.
+- Operations, finance, reporting, and cross-functional teams.
 
 ## When To Use It
 
-Use this skill when you need to analyze, automate, document, or improve:
+Use it for workflow/process automation tasks such as:
 - Reporting workflows
 - Approval workflows
 - Data validation workflows
-- Onboarding/offboarding processes
-- Internal operations handoffs
-- Client communication processes
+- Onboarding/offboarding workflows
+- Internal handoff workflows
 
-Do not use it for unrelated coding tasks that are not tied to workflow/process automation.
+Do not use it for unrelated general coding tasks.
 
 ## What It Can Generate
 
@@ -36,34 +33,56 @@ Do not use it for unrelated coding tasks that are not tied to workflow/process a
 - Workflow maps
 - Automation plans
 - Technical requirements
-- Data mapping outlines
+- Data mapping tables
 - Message/email drafts
 - QA checklists
 - Rollout plans
-- Risk and controls checklists
+- Risk/control checklists
 
-## Installation Options
+## Install
 
-### Option 1: Global Install
+### Option A: Install from npm (published package)
 
 ```bash
 npm install -g atmet-skill
 atmet-skill install
 ```
 
-### Option 2: Run With NPX
+Or run without global install:
 
 ```bash
 npx atmet-skill install
 ```
 
-### Option 3: Manual Install
+### Option B: Install from local repo clone (developer setup)
 
-1. Copy `skills/Atmet-Skill` into your local skills directory.
-2. For Codex, skills can be loaded from user-level or repo-level directories depending on your setup.
-3. For Claude/Claude Code environments, you may need to upload/package the skill folder based on your local agent runtime.
+```bash
+git clone <YOUR_REPO_URL>
+cd atmet-skill
+node install.js install
+```
 
-Note: The installer copies files into common local skill folders. If your agent uses a different path, choose the custom path option.
+### Option C: Manual copy
+
+Copy `skills/Atmet-Skill` into your agent skills directory.
+
+## Install Target Choices (Important)
+
+When you run `atmet-skill install`, you will see 4 choices:
+
+1. `Codex user skills (global)`
+- Installs to `~/.agents/skills/Atmet-Skill`
+- Available across repos on this machine
+
+2. `Codex repo skills (current repo only)`
+- Installs to `./.agents/skills/Atmet-Skill`
+- Best when Codex is configured to locate skills in repo
+
+3. `Claude local skills (global for Claude)`
+- Installs to `~/.claude/skills/Atmet-Skill`
+
+4. `Custom path`
+- Installs to any path you choose
 
 ## CLI Commands
 
@@ -76,29 +95,30 @@ atmet-skill help
 
 ## Usage With Codex
 
-1. Install/copy the skill folder into your Codex skills directory.
-2. Start Codex in a repo where skill loading is enabled.
-3. Prompt with a workflow automation request, for example:
+1. Install the skill (user-level or repo-level).
+2. Start a new Codex session.
+3. Ask process automation prompts, for example:
 
 ```text
-Analyze our monthly client reporting workflow and create a safe automation plan with QA and rollout steps.
+Analyze our monthly reporting workflow and produce an automation plan with QA controls.
 ```
+
+If Codex says it only scans repo skills, install using option `2` (repo skills).
 
 ## Usage With Claude
 
-1. Add the `Atmet-Skill` skill folder into the skill path expected by your Claude/Claude Code setup.
-2. Ensure the `SKILL.md` file and `references/` directory are included.
-3. Prompt with a business process automation request.
+1. Install/copy `Atmet-Skill` into Claude’s skills path.
+2. Ensure `SKILL.md` and `references/` are present.
+3. Prompt with workflow/process automation requests.
 
-## Customizing For A Company
+## Customize For A Company
 
-1. Start from `references/company-profile-template.md`.
-2. Fill your company tools, KPIs, approvals, and risk areas.
-3. Attach or paste that profile in your workflow request.
-4. The skill will adapt recommendations to your profile.
+1. Start with `skills/Atmet-Skill/references/company-profile-template.md`.
+2. Fill in tools, KPIs, approvals, and risk areas.
+3. Include that profile in prompts.
 
-An example profile is included at:
-- `references/example-company-profile-regional-services.md` (example only, optional)
+Optional example profile:
+- `skills/Atmet-Skill/references/example-company-profile-regional-services.md`
 
 ## Uninstall
 
@@ -106,21 +126,61 @@ An example profile is included at:
 atmet-skill uninstall
 ```
 
-The uninstaller is interactive and only removes folders named `Atmet-Skill` after confirmation.
+Safety behavior:
+- Interactive confirmation required
+- Only removes folder named `Atmet-Skill`
 
 ## Security And Privacy Notes
 
-- No external APIs are called by installer scripts.
-- No telemetry or data collection is performed.
-- No admin/sudo privileges are required.
-- Review generated plans before applying automation to production systems.
+- Installer/uninstaller use local file operations only.
+- No telemetry.
+- No external API calls.
+- No sudo/admin required.
+- Review generated automation outputs before production use.
+
+## Validation
+
+```bash
+npm run validate
+npm test
+```
+
+## Automated Releases (GitHub + npm)
+
+This repo uses Changesets + GitHub Actions for automated versioning and npm publishing.
+
+### One-time setup
+
+1. In npm, create an Automation token.
+2. In GitHub repo settings, add Actions secret:
+- `NPM_TOKEN` = npm automation token
+3. Use `main` (or `master`) as release branch.
+
+### Developer release flow
+
+1. Make code/doc changes.
+2. Create changeset:
+
+```bash
+npm install
+npm run changeset
+```
+
+3. Commit `.changeset/*.md` with your PR.
+4. Merge PR to `main` (or `master`).
+5. GitHub Action auto-runs:
+- `changeset version`
+- commits version/changelog updates
+- publishes to npm
+
+No manual release PR merge is required in this setup.
 
 ## Example Prompts
 
-- "Map our invoice reminder process and propose a low-risk automation with approval gates."
+- "Map our invoice reminder workflow and propose safe automation with approval gates."
 - "Convert our weekly KPI reporting steps into a scheduled automation plan and QA checklist."
-- "Design a validation workflow for supplier data with exception handling and audit logging."
-- "Create onboarding workflow documentation and implementation tasks for HR + IT handoff."
+- "Design a supplier data validation workflow with exception handling and audit logging."
+- "Create onboarding workflow implementation tasks with controls and rollout steps."
 
 ## Repository Structure
 
@@ -149,38 +209,4 @@ atmet-skill/
   tests/
 ```
 
-Plugin note: `.codex-plugin/plugin.json` points to `../skills/` relative to the manifest. Some marketplace packaging layouts may require path adjustment.
-
-## Validation
-
-```bash
-npm run validate
-npm test
-```
-
-Both commands use local files only.
-
-## Automated Releases (GitHub + npm)
-
-This repo is configured with Changesets + GitHub Actions for automated npm releases.
-
-### One-time setup
-
-1. In npm, create an automation token (or configure trusted publishing).
-2. In GitHub repo settings, add secret:
-   - `NPM_TOKEN` = your npm automation token
-3. Ensure your default branch is `main` (or keep `master`; both are supported).
-
-### Developer release flow
-
-1. Make your code/doc changes.
-2. Create a changeset:
-
-```bash
-npm run changeset
-```
-
-3. Commit the generated `.changeset/*.md` file with your PR.
-4. Merge PR into `main`.
-5. GitHub Action opens/updates a release PR (`chore: release package`).
-6. Merge that release PR to auto-publish to npm and update `CHANGELOG.md`.
+Plugin note: `.codex-plugin/plugin.json` points to `../skills/` relative to the manifest. Adjust if your marketplace/package layout differs.

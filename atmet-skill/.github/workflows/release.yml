@@ -11,7 +11,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
       id-token: write
     steps:
       - name: Checkout
@@ -38,13 +37,35 @@ jobs:
           npm run validate
           npm test
 
-      - name: Create Release PR or Publish
-        uses: changesets/action@v1
-        with:
-          version: npm run version-packages
-          publish: npm publish --access public
-          commit: "chore: release package"
-          title: "chore: release package"
+      - name: Check for pending changesets
+        id: has_changesets
+        run: |
+          FILES="$(find .changeset -maxdepth 1 -type f -name '*.md' ! -name 'README.md' | wc -l | tr -d ' ')"
+          if [ "$FILES" -gt 0 ]; then
+            echo "has_changesets=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changesets=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Version packages
+        if: steps.has_changesets.outputs.has_changesets == 'true'
+        run: npm run version-packages
+
+      - name: Commit version updates
+        if: steps.has_changesets.outputs.has_changesets == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No version changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: release package"
+          git push
+
+      - name: Publish to npm
+        if: steps.has_changesets.outputs.has_changesets == 'true'
+        run: npm publish --access public
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
