@@ -98,7 +98,7 @@ Analyze our monthly client reporting workflow and create a safe automation plan 
 4. The skill will adapt recommendations to your profile.
 
 An example profile is included at:
-- `references/example-company-profile-digizag.md` (example only, optional)
+- `references/example-company-profile-regional-services.md` (example only, optional)
 
 ## Uninstall
 

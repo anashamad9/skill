@@ -106,7 +106,7 @@ function validateStructure(rootDir) {
     'tool-selection-guide.md',
     'risk-and-controls-checklist.md',
     'company-profile-template.md',
-    'example-company-profile-digizag.md',
+    'example-company-profile-regional-services.md',
     'output-templates.md'
   ];
 

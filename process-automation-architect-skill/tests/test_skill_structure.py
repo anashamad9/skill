@@ -34,7 +34,7 @@ class TestSkillStructure(unittest.TestCase):
             "tool-selection-guide.md",
             "risk-and-controls-checklist.md",
             "company-profile-template.md",
-            "example-company-profile-digizag.md",
+            "example-company-profile-regional-services.md",
             "output-templates.md",
         ]
         ref_root = os.path.join(self.skill_root, "references")
